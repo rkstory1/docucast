@@ -1,4 +1,4 @@
-# Parallax style: reference study (Dec 7, 2026)
+# Reference study (Dec 7, 2026)
 
 Eight videos chosen as the bar for a new documentary style. Studied from local 720p copies (kept in the
 session scratch folder only, deleted after the study): every frame on timed contact sheets (1 s steps, then
@@ -139,7 +139,7 @@ from pieces arriving inside a shot, not from cutting to the next still. And the 
    this niche in English.
 5. Sources are thin on screen. No document is shown for most claims.
 
-## The bar for our "Parallax" style
+## The bar for our style
 1. Never one flat image. Every shot has at least three depths that move apart, and at least one thing that
    arrives, changes or leaves on a spoken word.
 2. One consistent painted-real look and one colour world per video, the main person the same in every image.

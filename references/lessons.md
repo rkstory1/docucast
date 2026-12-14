@@ -22,7 +22,7 @@ Read this when something misbehaves. Each line is a mistake already made once. T
 - **Renders are quick on a Mac GPU.** 1080p took 72 s and 4K 5 min for a 92 s film, so render 1080p after every round of changes.
 - **One ChatGPT tab, in front, composer cleared.** The runner pastes into the page and needs the tab visible and the composer empty. Do not open other tabs in that window while it runs.
 - **Dramatized people.** Every long-dead person is a painted character. The upload needs the altered-or-synthetic content disclosure. Nothing on screen or in the voice says how the pictures were made.
-- **The facts.** Read `demo/facts.md` of the example: every claim has a verdict, disputed details are worded around ("hit in the neck", not the order of the bullets). Trial records and the main memoirs were not reachable by a web search, so most checks are against good secondary sources plus one near-primary memoir and one museum page. A real project should check the claims that carry the video against the primary text before publishing.
+- **The facts.** Read `facts.md` of the example (`references/example-film/facts.md`; in a new project it lives in the video folder): every claim has a verdict, disputed details are worded around ("hit in the neck", not the order of the bullets). Trial records and the main memoirs were not reachable by a web search, so most checks are against good secondary sources plus one near-primary memoir and one museum page. A real project should check the claims that carry the video against the primary text before publishing.
 
 ## Older rules (kept from the first versions of the style)
 

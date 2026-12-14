@@ -46,7 +46,7 @@ The kit is built for that:
    (slow, fast, slow: a push from one scene to the next), `CURVE.enter`, `CURVE.leave`. `bez(x1,y1,x2,y2)`
    makes any other.
 
-Check it with numbers, not by eye: `python scripts/motion.py out/parallax-NNN-1080p.mp4` prints the zoom, pan
+Check it with numbers, not by eye: `python scripts/motion.py out/docucast-NNN-1080p.mp4` prints the zoom, pan
 and parallax speeds and how often the camera is still. Targets are in SKILL.md.
 
 ## core.ts

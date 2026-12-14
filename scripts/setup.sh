@@ -51,15 +51,15 @@ install_demucs() {
 new() {
   local slug=$1 D=$V/$1
   [[ $slug =~ '^[0-9]{3}-[a-z0-9-]+$' ]] || { warn "name it NNN-short-slug with the next free number in $V"; return 1; }
-  [[ -e $D ]] && { warn "$D already exists"; return 1; }
+  [[ -e $D && -d $D && -z "$(ls -A $D | grep -vE '\.(log|md|txt)$')" ]] || { [[ ! -e $D ]] || { warn "$D already exists and holds more than a log or notes"; return 1; }; }
   [[ -d $KIT/node_modules/remotion && -x $PY ]] || { warn "not installed on this Mac yet: $SELF install"; return 1; }
   mkdir -p $D/{voice/raw,voice/orig,music,sfx,art-src,research,out/thumbs,archive} $D/remotion/{out/sheets,public/art,public/px}
   rsync -a $S/templates/remotion/ $D/remotion/
   ln -s $KIT/node_modules $D/remotion/node_modules
   printf '#!/bin/sh\nexec "$HOME/.docucast/venv/bin/python" "$@"\n' > $D/py   # ./py = the skill's Python on every Mac (a symlink loses the venv)
   cp $S/scripts/{script2tts.py,pace.sh,transcribe.py,align.py,timeline.py,sound.py,mix.py,sfxinfo.py,srt.py,flicker.py,motion.py,audiomeasure.py,qc-events.py,overlap.py,fetch-voice.py,finish.sh,import-art.sh,layers.py,edge.py,look.py,strip.py,plan.py,film.py,ed.py} $D/
-  cp $S/scripts/{runner.js,sheet.py,prompts.py,placeholders.py,batches.py,contact.py,next.sh,waitfor.sh} $D/art-src/; mkdir -p $D/art-src/b
-  cp $S/scripts/{sfx.py,music.py} $D/
+  cp $S/scripts/{runner.min.js,runner.js,sheet.py,prompts.py,placeholders.py,batches.py,contact.py,next.sh,waitfor.sh} $D/art-src/; mkdir -p $D/art-src/b
+  cp $S/scripts/{sfx.py,music.py,crop.py} $D/
   (cd $D && $PY sfx.py sfx >/dev/null && $PY sfxinfo.py >/dev/null 2>&1) || warn "could not make the effects: run ./py sfx.py sfx"
   (cd $D && $PY music.py music 120 >/dev/null) && ok "made $(ls $D/sfx | wc -l | tr -d ' ') effects and 3 music beds from code (no downloads)" || warn "could not make the music beds: run ./py music.py music 120"
   chmod +x $D/*.sh $D/art-src/*.sh $D/py $D/remotion/*.sh

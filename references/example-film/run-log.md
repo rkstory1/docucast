@@ -4,15 +4,15 @@ Times are Bangladesh time from file timestamps and the shell clock. The early pa
 reconstructed from the files and the earlier notes; everything after "Pictures" is from the live log.
 
 ## 1. Brief and repo (about 08:00 to 08:46)
-- Read `notes/brief-builder.md`. Copied `parallax-docu` to `_tools/docucast-dev` with rsync, leaving out the 14 MB `assets/sfx` and every old example film.
-- Mass-renamed paths and env vars with sed (`~/.parallax-docu` to `~/.docucast`, `PARALLAX_VIDEOS` to `DOCUCAST_VIDEOS`), removed every channel, person and
-  Epidemic Sound reference by hand, rewrote SKILL.md as a gated guide (gates 0 to 9, 12 laws), anonymised `references/`.
+- Read `notes/brief-builder.md`. Copied the predecessor skill to `_tools/docucast-dev` with rsync, leaving out its bundled sound folder and every old example film.
+- Mass-renamed paths and env vars with sed (old tool folder and env var names to `~/.docucast` and `DOCUCAST_VIDEOS`), removed every channel, person and
+  third-party sound-library reference by hand, rewrote SKILL.md as a gated guide (gates 0 to 9, 12 laws), anonymised `references/`.
 - Wrote `scripts/sfx.py` (numpy synthesis, 68 effects in about 10 s), `scripts/sfxinfo.py` (measures every file and every family of takes), `scripts/music.py`
   (three beds in about 20 s), and changed `scripts/sound.py` to pick a different take and a slightly different pitch and level for every cue.
 - `zsh scripts/setup.sh install`: 2 m 16 s the first time. `check` passed. `new 001-sarajevo-1914`: 42 s.
 
 ## 2. Facts and script (08:46 to 08:55)
-- A background agent checked the story against sources (about 4 minutes, 40 lookups) and wrote `demo/facts.md`. It changed the script in four places (six armed men on the quay, bomb at about a quarter past ten, pistol is a Browning M1910 without a caliber, no claim about who was shot first).
+- A background agent checked the story against sources (about 4 minutes, 40 lookups) and wrote `facts.md`. It changed the script in four places (six armed men on the quay, bomb at about a quarter past ten, pistol is a Browning M1910 without a caliber, no claim about who was shot first).
 - Script cut from 374 to 270 words to fit about 88 seconds. Six parts.
 
 ## 3. Voice (08:55)

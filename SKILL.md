@@ -57,7 +57,7 @@ real upload: read the retention graph of the first film made this way before cha
 1. **Every shot is a full scene, sharp and bright.** One complete picture of people doing what the voice says, with a real place
    behind them. Never blur it, never darken it, no lens blur, almost no vignette. The test: with the sound off, a viewer still follows.
 2. **The hero's face is the film.** Large in the first frame, the same person as on the thumbnail, then in most scenes. At least 55%
-   of seconds show a face and no stretch runs 6 s without one.
+   of seconds show a face, 55% show a face at least a tenth of the frame tall (`look.py` checks both with the same 55), and no stretch runs 6 s without one.
 3. **The story starts by 0:20.** Three or four sentences of hook, the hero's name, then the first scene. No title sting, no list of
    claims, no company numbers before the viewer cares about the person.
 4. **Text is a label, not a shot.** At most one small label on a shot and none on most: a name, a year, a place, a price, ink on a
@@ -95,7 +95,7 @@ connector is available (or the user will record their own voice); and `df -h` sh
 
 ## 1. Topic, copy check, pitch (gate)
 
-A real event, person or company told through **one true thread nobody else has used**. Check YouTube for fresh copies of the angle,
+A real event, person or company told through **one true thread nobody else has used**. Optional, when the user wants the pitch tested: search YouTube (WebSearch, or the user's Chrome) for fresh copies of the angle,
 Shorts included. Measure the niche: each competing channel's top titles divided by its own median views, and look at the winners'
 thumbnails. **Titles are chosen for click-through**: use the winning formula of the niche ("How One X Sparked Y", "How A Poor Boy
 Created X"), keep every word true and sourced, put the unique angle inside the video and make the hook pay the title in the first ten
@@ -108,10 +108,11 @@ idea (a large face, bright light, little or no text), the hook, why this story. 
 ## 2. Facts (gate)
 
 Every line of the script is checked at a primary or near-primary source (the institution's own pages, museum collections, court or
-parliament records, filings, patents, the person's own words) before the script is final. Table in `demo/facts.md` or `brief.md`:
+parliament records, filings, patents, the person's own words) before the script is final. Table in `facts.md` in the video folder (or in `brief.md`):
 line, what the source says (the exact sentence), source and link, primary or secondary, verdict. For a long film split claims by
 era between two or three research agents and ask each for the exact supporting sentence. **Never state a cause the source does not
 give.** Where sources disagree (the order of two gunshots, a time of day), write the version all sources agree on or say "about".
+**If a primary page is blocked** (403, timeout: some archives refuse automated fetches), use the museum or agency page instead, mark the row `secondary`, and word the line with "about" or "according to".
 Quotes only with a named source ("a count hears him say"), never as the narrator's own invention. Write numbers as spoken words.
 
 ## 3. Script (gate)
@@ -135,14 +136,17 @@ Quotes only with a named source ("a count hears him say"), never as the narrator
 ## 4. Voice (gate: route and cost)
 
 Ask which route and give the cost of B first. **A. The user's own recording**: one file per part in `voice/orig/NN.mp3`. **B. ElevenLabs**
-(the user's own account): `python3 script2tts.py` writes `voice/voice-tts.json` and counts characters (about one credit per
-character; a whole 85 s demo cost 785). Make **one take per part** with `eleven_v4` and the chosen voice (a deep, fast male
-documentary narrator: "Marcus", `y0s2ExEMuum3muUnA6Zd`, reads 184 wpm; ask the user to choose). With the connector: one
-`creative_create_flow`, then one `creative_generate_speech` per part (`generations_count` 1), then `creative_get_flow_run_status`
-for all session ids (it returns word times for every word: keep them). Write `voice/sessions.txt` (two header lines, then
+(the user's own account): `python3 script2tts.py` writes `voice/voice-tts.json` and counts characters (about **half a credit per
+character**, 3 a word: the 270-word demo cost 784.5). **Price it first**: `creative_generate_speech` with `estimate_only` (a 13 s part is about 113
+credits); that call creates a flow whose `flow_id` you reuse. Make **one take per part** with `eleven_v4` and the chosen voice (a
+bright, clear, fast narrator: "Marcus", `y0s2ExEMuum3muUnA6Zd`, reads 184 wpm; ask the user to choose). With the connector: one
+`creative_generate_speech` per part, passing the same `flow_id` (it creates the flow when omitted; `creative_create_flow` first is
+also fine) and **always `generations_count` 1** (the default is 2, which doubles the cost). Then `creative_get_flow_run_status`
+once for all session ids (about 15 000 tokens, with word times for every word: keep them; do not poll in a loop). The result holds
+one signed mp3 url per take: copy the urls into `curl` (or pass them to `fetch-voice.py`, see below). Write `voice/sessions.txt` (two header lines, then
 `NN <session id> <credits>`), then:
 ```bash
-python3 fetch-voice.py status*.json   # or curl each media url into voice/orig/NN.mp3 (Python urllib fails SSL on some Macs)
+python3 fetch-voice.py status*.json   # status results saved as json, or: python3 fetch-voice.py URL URL ... (urls from the status result, in session order)
 bash pace.sh 1.0                      # lead-in silence cut, pauses capped at 0.30 s (PAUSE=0.45 to lengthen), prints wpm
 cp voice/NN.mp3 voice/raw/ && ./py transcribe.py voice/raw/*.mp3
 python3 align.py && python3 timeline.py     # voice/NN.json word times, remotion/src/timeline.json
@@ -183,16 +187,16 @@ S('wrong turn', 5, 'so', 'so he takes the old turn into a narrow street,', 'turn
 
 Read `references/style-prompt.md`. Short version:
 - Use the user's own signed-in ChatGPT in **one Chrome tab kept in front** (load the Chrome tools in one `ToolSearch` call, list tabs
-  with `tabs_context_mcp`, work in a new tab of your own, never touch their other tabs, **clear the composer before each prompt**). A
+  with `tabs_context_mcp`, work in a new tab of your own (the tab already open may be a chat the user needs: never use or close it), never touch their other tabs, **clear the composer before each prompt**). A
   background tab is throttled and a picture takes minutes.
-- The first image of each main person is made by hand with a careful description. Crop the best finished face of each person to
-  `art-src/ref-<name>.jpg` (square). `python3 plan.py`, then `./py art-src/placeholders.py` so the edit can start on labelled stand-ins.
-- `./py art-src/batches.py` splits the queue into chats and says which faces each needs. In ChatGPT paste `art-src/runner.js` with the
-  JavaScript tool (the page blocks `eval` and fetching from localhost), `await ksNew()`, upload `b/NN.json` and the faces to its file
+- The first image of each main person is made by hand with a careful description. Crop the best finished face of each person (square or portrait) with
+  `./py crop.py px-001-scene-x.png x0 y0 x1 y1 ref-name` (writes `art-src/ref-name.jpg`; look at it before using it). `python3 plan.py`, then `./py art-src/placeholders.py` so the edit can start on labelled stand-ins.
+- `./py art-src/batches.py` splits the queue into chats and says which faces each needs. In ChatGPT run `art-src/runner.min.js` with the
+  JavaScript tool (Claude cannot hand a file to the page: it retypes the 6 KB of code into the tool call, about 3 000 tokens, once per new tab; that is expected) (the page blocks `eval` and fetching from localhost), `await ksNew()`, upload `b/NN.json` and the faces to its file
   input, `await ksGo('first the ..., second ...')`. It sends a prompt, waits until the new image stops changing, saves it to
   `~/Downloads` under its name and sends the next. About one picture a minute. Poll `JSON.stringify([ksState.i, ksQ.length, ksLog.slice(-4)])`.
   Never reload the tab while it runs.
-- `bash art-src/waitfor.sh NN` in the background, `bash art-src/next.sh` imports a batch, reads every picture for stray writing, finds
+- `bash art-src/waitfor.sh 01` in the background (the argument is the **batch file number** in `art-src/b/`, not a picture count; it prints `batch 01 complete`, or exits 1 on a missing batch, nothing new for 10 minutes, or time up), `bash art-src/next.sh` imports a batch, reads every picture for stray writing, finds
   duplicates, makes the contact sheet. **Look at every sheet**; redo what is wrong with `ksAdd()`.
 - Full scenes are named `px-NNN-scene-what.png`; `import-art.sh` splits each into `NN-scene-what.jpg` and `-fg.png` (people cut out
   by macOS Vision: `layers.py`).
@@ -210,11 +214,13 @@ Read `references/style-prompt.md`. Short version:
 
 ## 7. Edit (gate: the half-size preview)
 
+Where commands run: `node dump-shots.mjs`, `peek.py`, `sheet.sh` and `render.mjs` run in `remotion/`; `plan.py`, `qc-events.py`, `overlap.py`, `mix.py` run in the video folder. Section 9 shows the exact `cd` order. To change a list in `timeline.py` (BREATH), `srt.py` (NUM) or `mix.py`, edit the file with the Edit tool, or in a shell use a python one-liner (macOS `sed -i` needs `-i ''`): `python3 - <<'E'` ... `s=open('timeline.py').read().replace('BREATH = {2: .45, 4: .4, 7: .5}','BREATH = {1: .45, 2: .4}'); open('timeline.py','w').write(s)` ... `E`.
+
 Read `references/kit.md` ("How things move" first). Every shot is a **Spec** (data drawn by `scene.tsx`); plan.py writes them. Rules
 for full scenes: camera z starts at 55 or more and only rises; a drift of 34 to 50 and one glide of 45 to 100 on the key word; `fy`
 keeps heads in (0.02 to 0.15 when the head is near the top, 0.3 to 0.45 for a close-up). **Check framing by machine, then by eye**:
 `cd remotion && ../py peek.py name 120 150` makes stills, then `~/.docucast/bin/facepos out/sheets/_name/*.jpg` flags TOP (head
-cut), SIDE and LABEL (a label over a face). Labels stay off foreheads and hands. After any change: `node dump-shots.mjs`, `./py
+cut), SIDE and LABEL (a label over a face). Labels stay off foreheads and hands; **on a close-up put the tag low, at y 970 to 1000** (`tag=...,990`), on a wide shot y 905 is fine. In film.py `z=` is the camera z track (a list like `[55, 38]`, not a pair of zooms); leave it out unless you know the track. After any change: `node dump-shots.mjs`, `./py
 qc-events.py` (BARE, EARLY, LATE, ORDER), `./py overlap.py`. Cue on the right word: a word that also appears earlier needs `#k`; a
 hyphenated token cannot be a ref; a possessive ("runner's") fails only at render time, point the ref at the next word. The rest of the
 kit rules are in references/kit.md and references/lessons.md.
@@ -230,8 +236,8 @@ the plate names). Only the music, the title sting, chapter cards and the story's
   (loudest moment, spectral centroid, crest factor, spread between takes): this is the "listen by measuring" check.
 - **Music is the user's**: ask for a track they own or are licensed to use and list it in upload.md with source and licence. With none,
   `./py music.py music 120` makes three beds (calm, tense, drama). Say honestly it is a bed, not a score.
-- Targets from `./py mix.py`: voice 15 to 18 dB over music, 11 to 15 dB over effects, about 12 low hits and 7 to 10 whooshes a
-  minute, no stretch over 6 s without an effect, -14 LUFS. Optional demucs check with `audiomeasure.py`. If in doubt, quieter.
+- Targets from `./py mix.py`: voice 15 to 18 dB over music, 11 to 15 dB over effects, about 12 low hits a minute in a long film, and a
+  whoosh on every picture change (law 6 decides: with a new picture every 2.8 s that is 15 to 20 a minute; the "7 to 10" of the reference study was for slower films, ignore it for this style; a short film of 25 shots has about 7 low hits a minute and that is fine). Start from `render(fx_bus=-4.5, amb_bus=-3)` in a short film and set it by the measured 11 to 15 dB, no stretch over 6 s without an effect, -14 LUFS. Optional demucs check with `audiomeasure.py`. If in doubt, quieter.
 
 ## 9. Checks, render, finish (gate: the user watches)
 
@@ -244,7 +250,7 @@ node render.mjs 0.5 0 104 half                   # half-size preview: judge moti
 node render.mjs 1                                 # 1080p muted on the Mac GPU: about 3 s per second of film
 ../py ../motion.py out/video-1x.mp4 ; ../py ../flicker.py out/video-1x.mp4
 bash render4k.sh                                  # 4K in 100 s segments; about 8 s per second of film
-cd .. && bash finish.sh                           # mux out/mix.wav into the 4K (S=1 for the 1080p file)
+cd .. && bash finish.sh                           # mux out/mix.wav into the 4K; for the 1080p file run `bash finish.sh 1` (the scale is the first argument)
 ```
 - Renders longer than 2 minutes run in the background (`nohup ... &`), with the Mac kept awake. Never use `GL=swiftshader`.
 - Before sending: no placeholder images left (`remotion/public/art/.placeholders` empty), every cue word found, qc-events looked at,

@@ -15,14 +15,14 @@ moments still sit about 5 to 7 dB under the voice. Targets:
 | Voice over the loudest effect moments (audiomeasure.py `hit gap`) | 3 to 7 dB |
 | Music where nobody speaks (title sting, chapter cards) | about 5 dB under the voice level |
 | Low hits | about 12 a minute |
-| Whooshes and risers | about 7 to 10 a minute |
+| Whooshes and risers | one per picture change: 15 to 20 a minute at a new picture every 2.8 s (the old 7 to 10 was for slower films) |
 | Longest stretch with no effect at all | under 6 s |
 | Master | -14 LUFS, peak about -1.5 dBFS |
 
 `mix.py` prints most of these after each run. For the demucs check:
 ```bash
-~/.claude/skills/parallax-docu/scripts/setup.sh install-demucs        # once per Mac
-~/.parallax-docu/demucs/bin/python -m demucs --two-stems vocals -n htdemucs -o out/sep out/mix.wav
+~/.claude/skills/docucast/scripts/setup.sh install-demucs        # once per Mac
+~/.docucast/demucs/bin/python -m demucs --two-stems vocals -n htdemucs -o out/sep out/mix.wav
 ./py audiomeasure.py out/sep/htdemucs                                 # add reference clips to out/sep the same way to compare
 ```
 Tune by the numbers, then say honestly to the user that the mix was balanced by measurement and they should check
@@ -30,7 +30,7 @@ it on headphones. If in doubt, quieter: a bed that is too low is not noticed, on
 
 ## The engine (sound.py) and the cue sheet (mix.py)
 
-`mix.py` does `from sound import *`, lists the cues and ends with `render(fx_bus=-12.5, amb_bus=-5)`. Everything is placed
+`mix.py` does `from sound import *`, lists the cues and ends with `render(fx_bus=-4.5, amb_bus=-3)` for a short film (set it by the measured 11 to 15 dB over effects). Everything is placed
 on the same word times and shot starts the picture uses, so sound and picture cannot drift apart.
 
 Since 023 most effects come from the edit itself: `node remotion/dump-shots.mjs` writes `remotion/src/events.json`,
@@ -50,7 +50,7 @@ fx('paper1', t, -9, anchor='onset')                 # first sound lands on t (pa
 many('typekey', t0, 0.085, 12, -21, kind='tick')    # a run of ticks (a counter, a year rolling)
 bed('crackle', t0, t1, -38, fin=1.5, fout=2.0)      # ambience under a scene, RMS level
 music('onestep', src_start, t0, t1, -26, fin=.4, fout=.14, duck=3, keys=[(t, gain_db), ...])
-render(fx_bus=-12.5, amb_bus=-5)   # one trim for all effects, one for all ambience beds
+render(fx_bus=-4.5, amb_bus=-3)   # one trim for all effects, one for all ambience beds
 ```
 - Every effect file is normalised to a 0 dB peak when loaded, so `level` is its real peak. Typical: whoosh
   -12, low hit -9 to -12, the title hit -5, paper -9, ticks -21, shimmer -14.

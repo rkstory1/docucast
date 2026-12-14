@@ -3,7 +3,7 @@ Spoken numbers become digits first (merged into one token, so a number never spl
 Lines up to about 42 characters, broken at sentence ends."""
 import json, re
 TL = json.load(open('remotion/src/timeline.json'))
-# NUM: spoken numbers of THIS script as (words, digits), longest first. These are 022's.
+# NUM: spoken numbers of THIS script as (words, digits), longest first. These are an example: replace them with this script's numbers.
 NUM = sorted([('more than twelve billion dollars', 'more than $12 billion'), ('nineteen twenty four', '1924'), ('thirty three', '33'), ('ten thousand kroner', '10,000 kroner'),
        ('eight years', '8 years'), ('five and four years old', '5 and 4 years old')], key=lambda x: -len(x[0].split()))
 def ts(t):

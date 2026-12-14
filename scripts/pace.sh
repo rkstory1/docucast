@@ -1,5 +1,5 @@
 #!/bin/bash
-# pace.sh [tempo]: the reference pace (182 to 190 words a minute). Run in the video folder. Parallax uses 1.04.
+# pace.sh [tempo]: the reference pace (182 to 190 words a minute). Run in the video folder.
 # voice/orig/NN.mp3 (the untouched ElevenLabs takes) -> voice/NN.mp3: lead-in silence cut, every pause over 0.30 s
 # shortened to 0.30 s, then the whole part 3% faster (pitch kept). Prints the words a minute of every part.
 set -e

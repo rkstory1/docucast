@@ -7,7 +7,7 @@ INTRO, GAP, TAIL = 0.25, 0.25, 3.0
 # the hook's last part: that is the title sting, music only. 023 (13 min, 7 chapters):
 # BREATH = {1: .45, 2: .45, 4: .5, 5: .45, 7: .45, 8: 6.2, 11: .4, 14: 2.6, 20: 2.6, 27: 2.6, ...} and TAIL = 20.
 # seconds of rest after a part: .35 to .5 where a beat ends, 2.1 where a chapter card plays (no title sting since Dec 12).
-# These are an example: rewrite them for this script (027's: references/example-027/timeline.py)
+# These are an example: rewrite them for this script (these are the demo's)
 BREATH = {1: .45, 2: .4, 3: .4, 4: .4, 5: .4}
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
 parts, t, n = [], INTRO, 1

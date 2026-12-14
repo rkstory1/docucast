@@ -1,4 +1,4 @@
-// runner.js: the ChatGPT image queue for the Parallax style (version 3, from 027: 189 pictures at about one a minute).
+// runner.js: the ChatGPT image queue for docucast (version 3: about one picture a minute).
 // 1. Paste this whole file into the ChatGPT tab with the javascript tool (the page blocks eval and fetching from localhost). It puts a
 //    small file input at the bottom left of the page, "KS queue file input".
 // 2. await ksNew()                        a new chat WITHOUT reloading the page, so this code stays loaded

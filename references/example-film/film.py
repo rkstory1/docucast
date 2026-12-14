@@ -74,7 +74,7 @@ S('pulled in', 2, 'so', 'so if one goes to war, the rest are pulled in after it.
 S('along the river', 3, 'but', 'But along the river, six young men are waiting for his car,', 'waiting',
   f"The Appel Quay along the Miljacka river in Sarajevo seen from the road: in the cheering crowd six young men in ordinary dark suits and caps stand at intervals along the embankment, each alone and tense, "
   f"watching the road, while the people around them are happy. One of them, {THROWER}, is large in the foreground looking down the road. Bright sunshine.", key='waiting', fy=.12)
-S('hidden in coats', 3, 'with', 'with bombs and pistols hidden in their coats.', 'waiting', None, key='pistols', fy=.2, z=(1.0, 1.3))
+S('hidden in coats', 3, 'with', 'with bombs and pistols hidden in their coats.', 'waiting', None, key='pistols', fy=.2)
 
 S('bosnian serbs', 3, 'they', 'They are Bosnian Serbs who want Bosnia free of the empire,', 'cafe',
   "A small Sarajevo cafe in 1914 in daylight: six poor young men in worn suits and caps sit crowded around a small table with cups of coffee, leaning together and talking in low, fierce voices, "
@@ -84,7 +84,7 @@ S('princip', 3, 'and', 'and the youngest is a nineteen year old named Gavrilo Pr
   key='youngest', tag=tagi('Gavrilo Princip, 19', 'gavrilo', 960, 905, 90), fy=.18)
 
 # ---- 04 the bomb -------------------------------------------------------------------------------------------------------------
-S('throws', 4, 'at', 'At about a quarter past ten, the first of them throws a bomb.', 'sarajevo', None, key='bomb', fy=.15, z=(1.15, 1.55))
+S('throws', 4, 'at', 'At about a quarter past ten, the first of them throws a bomb.', 'sarajevo', None, key='bomb', fy=.15)
 
 S('bounces', 4, 'it', "It bounces off the folded roof of the archduke's car,", 'bounce',
   f"A close view of the rear of the open touring car in 1914: the folded canvas roof stacked behind the seat in the foreground: {FFA} and {SOA} sitting just in front of the roof, "
@@ -113,7 +113,7 @@ S('latin bridge', 5, 'and', 'and stops at the corner by the Latin Bridge.', 'tur
 S('stands', 6, 'and', 'And a few steps away, outside a small shop, stands Gavrilo Princip.', 'shop',
   f"{PRA}, stands alone on the pavement outside a small delicatessen shop with a wide window in Sarajevo in 1914, one hand in his jacket, his gaze fixed on something just beyond the camera, "
   f"large in the frame, a parked open touring car seen small and sharp over his shoulder on the narrow street. Bright daylight, a calm historical painting.", key='shop', fy=.18)
-S('fires', 6, 'he', 'He steps forward and fires twice.', 'shop', None, key='fires', fy=.2, z=(1.0, 1.28))
+S('fires', 6, 'he', 'He steps forward and fires twice.', 'shop', None, key='fires', fy=.2)
 
 S('bullets', 6, 'one', 'One bullet hits the archduke in the neck, the other hits his wife.', 'hit',
   f"A close shot inside the open touring car: {FFA} sits rigid with a stunned face, and {SOA} leans gently against his shoulder, her large hat tilted; "
