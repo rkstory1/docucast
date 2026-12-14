@@ -1,4 +1,4 @@
-// 101 showcase: the Wright brothers in 30 s, lego (023) look: plates + cut-outs + blurred foreground, camera never still.
+// Example film: the Wright brothers in 30 s, plates + cut-outs + blurred foreground, camera never still.
 import type { Spec } from './scene';
 import { glow, rays, dust, wash, fog, kin, yr, cnt, cap, tag, pl, cut, fg, SALMON, BUTTER, PEACH, SKY, LAMP, COLD, FIRE } from './kit';
 
