@@ -10,8 +10,8 @@ moments still sit about 5 to 7 dB under the voice. Targets:
 | What | Target |
 |---|---|
 | Voice over music while speaking (mix.py report) | 15 to 18 dB |
-| Voice over effects and ambience (mix.py report) | 11 to 15 dB, also in fire and crowd scenes (022: 12.7) |
-| Voice over everything else, demucs check (audiomeasure.py `gap`) | 15 to 18 dB (022: 17.8) |
+| Voice over effects and ambience (mix.py report) | 11 to 15 dB, also in fire and crowd scenes |
+| Voice over everything else, demucs check (audiomeasure.py `gap`) | 15 to 18 dB |
 | Voice over the loudest effect moments (audiomeasure.py `hit gap`) | 3 to 7 dB |
 | Music where nobody speaks (title sting, chapter cards) | about 5 dB under the voice level |
 | Low hits | about 12 a minute |
@@ -33,7 +33,7 @@ it on headphones. If in doubt, quieter: a bed that is too low is not noticed, on
 `mix.py` does `from sound import *`, lists the cues and ends with `render(fx_bus=-4.5, amb_bus=-3)` for a short film (set it by the measured 11 to 15 dB over effects). Everything is placed
 on the same word times and shot starts the picture uses, so sound and picture cannot drift apart.
 
-Since 023 most effects come from the edit itself: `node remotion/dump-shots.mjs` writes `remotion/src/events.json`,
+Most effects come from the edit itself: `node remotion/dump-shots.mjs` writes `remotion/src/events.json`,
 and the "every shot, from the edit" loop in mix.py turns each event into its sound (transition: a whoosh by type;
 cut-out arriving late in a shot: a soft whoosh; highlighted word: a low hit, bigger for big type; tag or caption:
 paper and three key ticks; photo: paper and a thud; counter and year: ticks and a rewind; ring and arrow: pencil),
@@ -43,7 +43,7 @@ hand. A whole sheet: references/example-film/mix.py. Rerun dump-shots.mjs then m
 any change to the edit.
 
 ```python
-S = shots()                  # {id: seconds} from remotion/src/shots.json (or read from Video.tsx in a 022-style edit)
+S = shots()                  # {id: seconds} from remotion/src/shots.json
 c = cue                      # c(part, 'word', k) -> seconds, the same cue() the picture uses
 fx('hit3', c(2, 'dead'), -12)                       # peak of the file lands on the word, peak level -12 dBFS
 fx('paper1', t, -9, anchor='onset')                 # first sound lands on t (paper, clicks, ticks)

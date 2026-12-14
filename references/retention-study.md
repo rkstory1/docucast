@@ -13,7 +13,7 @@ a cause, but the frames show real faults. The same method was run on well-known 
 | Early film 1 | 37% | 39% whole film | 25% | 1:28 |
 | Early film 2 | 0% | 3% whole film | 15% | 1:21 |
 Faces: macOS Vision. References read from small sheet cells, 60 samples each. Detail: share of tiles with edge energy over a fixed threshold at 640x360.
-`scripts/look.py` measures all of this on your own render.
+(The measuring script of the first version, look.py, was removed with the face-based look; the numbers stay as the study behind laws 1 to 8.)
 
 ## Causes found in the early films
 1. Plates blurred and darkened (lens blur and a vignette on top), so words could sit on them. The pictures were thrown away.
@@ -21,4 +21,4 @@ Faces: macOS Vision. References read from small sheet cells, 60 samples each. De
 3. Shots built as an empty room, a small object low in the frame and words. The words carried the story, not the picture.
 4. A bright thumbnail, then a dark film.
 5. A hook of claims and numbers that ran for more than a minute before any scene.
-Faces alone are not the answer: the first film had plenty and still held only 0:13. The rules in SKILL.md (laws 1 to 6) answer each cause.
+Faces alone are not the answer: the first film had plenty and still held only 0:13. The rules in SKILL.md answer each cause: plates stay sharp and dense, the hero is in most shots, the story starts by 0:20.

@@ -19,13 +19,13 @@ def needs(a, b):
         if starts[i + 1] + 1 < a or starts[i] - 1 > b: continue
         for e in s['events']:
             src = e.get('src') or ''
-            if src.startswith('art/'): out.add(src[4:])   # a full scene shows up as NN-scene-X.jpg and NN-scene-X-fg.png
+            if src.startswith('art/'): out.add(src[4:])
     return out
 
 
 def missing(names):
     ph = set(l.strip() for l in open('public/art/.placeholders') if l.strip())
-    q = lambda n: 'px-' + n.replace('-fg.png', '').replace('.jpg', '') + '.png' if '-scene-' in n else n   # its name in the ChatGPT queue
+    q = lambda n: n
     return sorted(n for n in names if q(n) in ph or not os.path.exists('public/art/' + n))
 
 

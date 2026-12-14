@@ -1,9 +1,9 @@
 // Parallax kit type: words that live inside the scene (put them in an <L> behind the subject so the person
 // covers part of the letters), each arriving on its spoken word.
 //
-// Fonts (Almarai, Geist, both SIL OFL) and colours are one small design system, chosen on
-// Dec 7, 2026: Almarai 400 for headlines and labels (never bold), Geist 300 for numbers, text only ever white
-// or ink #0E1E1D. Emphasis is size, position, or a partner-colour block behind a word with ink text on it;
+// Fonts and colours are one small design system: Almarai 400 for headlines and labels (never bold), Geist 300 for
+// numbers, text only ever white or ink #0E1E1D. Emphasis is size, position, or a partner-colour block behind a word
+// with ink text on it;
 // never coloured letters, never a glow. Sharp corners.
 import React from 'react';
 import { staticFile, useCurrentFrame } from 'remotion';

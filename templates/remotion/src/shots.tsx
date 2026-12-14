@@ -1,6 +1,6 @@
-// The film as a list of shot specs, drawn by scene.tsx (the system 023 used for 116 shots in 13 minutes).
+// The film as a list of shot specs, drawn by scene.tsx (one Spec per shot: a plate, cut-outs, a blurred foreground piece, air, words).
 // Starter: two shots with no images and no voice, so `./at.sh test 2 1 4.5` works in a new folder. Replace them.
-// The worked example is references/example-film in the skill (film.py, script.md, mix.py); split a long film
+// The worked example is references/example-film in the skill (shots.tsx, prompts.py, script.md, facts.md, mix.py); split a long film
 // into shots1.tsx, shots2.tsx ... by chapter and join them in Video.tsx.
 //
 // A Spec: id (mix.py and qc-events.py use it), p (the script part it belongs to), at (its first word, or seconds),

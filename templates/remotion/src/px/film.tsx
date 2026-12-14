@@ -79,7 +79,7 @@ const inStyle = (t: Trans, p: number, id: string): React.CSSProperties => {
     case 'push': { const e = CURVE.pass(p); const [ax, ay] = vec(t.dir); return { transform: `translate(${(1 - e) * W * ax}px, ${(1 - e) * H * ay}px)`, filter: p < 1 ? `url(#${id})` : undefined }; }
     case 'zoom': { const a = clamp((p - 0.36) / 0.3); const e = CURVE.swift(clamp((p - 0.36) / 0.64)); return { opacity: a * a * (3 - 2 * a), filter: e < 0.995 ? `blur(${((1 - e) * 16).toFixed(2)}px)` : undefined }; }
     case 'bloom': return { opacity: p >= 0.5 ? 1 : 0, filter: p < 1 ? `brightness(${1 + (1 - E.out(clamp((p - 0.5) / 0.5))) * 1.6})` : undefined };
-    case 'melt': { const e = E.inOut(p); return { opacity: e, filter: `blur(${((1 - e) * 5).toFixed(2)}px)`, transform: `scale(${1.07 - 0.07 * e})` }; }
+    case 'melt': { const e = E.inOut(p); return { opacity: e, filter: `blur(${((1 - e) * 26).toFixed(2)}px)`, transform: `scale(${1.07 - 0.07 * e})` }; }
     case 'wipe': { const e = CURVE.pass(p); const d = t.dir ?? 1; return { clipPath: d === 1 ? `inset(0 ${(1 - e) * 100}% 0 0)` : `inset(0 0 0 ${(1 - e) * 100}%)` }; }
     case 'dip': return { opacity: p >= 0.5 ? 1 : 0 };
     default: return {};
@@ -91,7 +91,7 @@ const outStyle = (t: Trans, p: number, id: string): React.CSSProperties => {
     case 'push': { const e = CURVE.pass(p); const [ax, ay] = vec(t.dir); return { transform: `translate(${-e * W * ax}px, ${-e * H * ay}px)`, filter: p > 0 ? `url(#${id})` : undefined }; }
     case 'zoom': { const e = E.in(clamp(p / 0.66)); return { filter: `blur(${(e * 20).toFixed(2)}px)`, opacity: p >= 0.66 ? 0 : 1 }; }
     case 'bloom': return { opacity: p >= 0.5 ? 0 : 1, filter: `brightness(${1 + E.in(clamp(p / 0.5)) * 1.6})` };
-    case 'melt': { const e = E.inOut(p); return { filter: `blur(${(e * 5).toFixed(2)}px)`, transform: `scale(${1 + 0.07 * e})` }; }
+    case 'melt': { const e = E.inOut(p); return { filter: `blur(${(e * 26).toFixed(2)}px)`, transform: `scale(${1 + 0.07 * e})` }; }
     case 'dip': return { opacity: p >= 0.5 ? 0 : 1 };
     case 'fall': { const e = E.in(p); return { transform: `translateY(${e * H * 1.15}px) rotate(${e * 7}deg) scale(${1 - e * 0.12})`, boxShadow: '0 40px 120px rgba(0,0,0,.8)' }; }
     default: return {};

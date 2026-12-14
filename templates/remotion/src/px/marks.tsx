@@ -40,8 +40,7 @@ export const TapeX: React.FC<{ cx: number; cy: number; size?: number; at: number
   return <>{[45, -45].map((ang, i) => {
     const a = clamp((f - at - i * 4) / 5);
     if (a <= 0) return null;
-    return <div key={i} style={{ position: 'absolute', left: cx - size / 2, top: cy - w / 2, width: size, height: w, transform: `rotate(${ang}deg)`, transformOrigin: '50% 50%' }}>
-      <div style={{ width: '100%', height: '100%', background: color, transform: `scaleX(${CURVE.swift(a).toFixed(4)})`, transformOrigin: i ? '100% 50%' : '0 50%' }} /></div>;
+    return <div key={i} style={{ position: 'absolute', left: cx - size / 2, top: cy - w / 2, width: size, height: w, background: color, transform: `rotate(${ang}deg) scaleX(${CURVE.swift(a).toFixed(4)})`, transformOrigin: '0 50%' }} />;
   })}</>;
 };
 

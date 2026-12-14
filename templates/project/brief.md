@@ -9,8 +9,8 @@
 ## Retention map
 minute | device | part (open loop paid late, a twist near 5 min, a loss after a win, a re-hook at the peak, a callback, a present-day test at the end)
 
-## Facts (gate 2): every line checked at a source, nothing invented
-| # | claim | what the source says | source + link | primary / secondary | verdict |
-|---|---|---|---|---|---|
-
-## Period and object guards (ERA, OBJ for film.py)
+## Look of this film (decided once, used by every image prompt)
+- Style sentence and colour world (art-src/prompts.py STYLE): 
+- Period guard (ERA: what must not appear: lamps, cars, plastics, screens):
+- The main people, one line each (age, face, hair, clothes), and who is clearly different from whom:
+- The film's object, if it has one (generic, no logos):

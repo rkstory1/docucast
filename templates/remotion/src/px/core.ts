@@ -77,7 +77,7 @@ export const mv = (f: number, f0: number, f1: number, a: number, b: number, e: E
 export const rgba = (hex: string, a: number) => { const h = hex.replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; };
 
 // ---------------------------------------------------------------------------------------------------------
-// Smooth motion (Dec 7, 2026, after the first look test did not move smoothly).
+// Smooth motion (Dec 7, 2026, after a first look test that did not move smoothly).
 // Measured on the references: a move starts fast and lands softly over 1 to 2 seconds, then the camera keeps
 // drifting; it is never still, and it never eases in and out between keys (that gives stop and go motion).
 

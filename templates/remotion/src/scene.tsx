@@ -1,4 +1,4 @@
-// scene.tsx: a declarative shot (from 023, 116 shots). Every shot is a Spec: a plate, cut-outs, words and marks,
+// scene.tsx: a declarative shot (shots as data). Every shot is a Spec: a plate, cut-outs, words and marks,
 // each arriving on a spoken word, under a camT camera whose glides also sit on words. The px kit does the drawing;
 // this file only turns word references into frames, so 100 shots stay short and every cue is checked.
 //

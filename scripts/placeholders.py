@@ -12,12 +12,6 @@ lst = os.path.join(ART, '.placeholders')
 have = set(open(lst).read().split()) if os.path.exists(lst) else set()
 for prompt, name in Q:
     if os.path.exists(os.path.join(D, name)): continue
-    if '-scene-' in name:   # a full scene is drawn from two files (layers.py), both stood in for; old dates so layers.py replaces them
-        b = os.path.join(ART, name[3:-4])
-        if not os.path.exists(b + '.jpg') or name in have:
-            im = Image.new('RGB', (1440, 960), (120, 124, 130)); d = ImageDraw.Draw(im); d.text((80, 80), name, fill=(255, 255, 255), font_size=48); im.save(b + '.jpg')
-            Image.new('RGBA', (1440, 960), (0, 0, 0, 0)).save(b + '-fg.png'); os.utime(b + '-fg.png', (1, 1)); have.add(name)
-        continue
     p = os.path.join(ART, name)
     if not os.path.exists(p) or name in have:
         if '-plate-' in name:

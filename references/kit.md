@@ -46,7 +46,7 @@ The kit is built for that:
    (slow, fast, slow: a push from one scene to the next), `CURVE.enter`, `CURVE.leave`. `bez(x1,y1,x2,y2)`
    makes any other.
 
-Check it with numbers, not by eye: `python scripts/motion.py out/docucast-NNN-1080p.mp4` prints the zoom, pan
+Check it with numbers, not by eye: `./py motion.py out/docucast-NNN-1080p.mp4` prints the zoom, pan
 and parallax speeds and how often the camera is still. Targets are in SKILL.md.
 
 ## core.ts
@@ -124,11 +124,11 @@ notes 34 to 42).
 `Rain`, and `Finish` (vignette plus grain, last child of every Stage). All are drawn in code and seeded, so
 they never repeat between shots and cost no image.
 
-## scene.tsx and kit.ts: shots as data (the default since 023)
+## scene.tsx and kit.ts: shots as data
 
-022 wrote every shot as its own component, which is fine for 12 shots. A 13 minute film has 100 or more, so 023
-wrote each shot as a **Spec**, a few lines of data, and one renderer (`scene.tsx`) draws them all with the kit.
-It made 116 shots short to write, easy to fix, and every cue checkable before a single frame is rendered.
+A 13 minute film has 100 or more shots, so each shot is a **Spec**, a few lines of data, and one renderer (`scene.tsx`) draws them
+all with the kit. Shots stay short to write, easy to fix, and every cue is checkable before a single frame is rendered.
+The pieces of a shot are ChatGPT images: `pl()` a plate, `cut()` a transparent cut-out, `fg()` a blurred foreground piece.
 
 ```ts
 { id: 'alone with four sons', p: 1, at: 'and', tin: { type: 'melt', dur: 20 },
@@ -149,19 +149,19 @@ It made 116 shots short to write, easy to fix, and every cue checkable before a 
   guess it.
 - **kin text**: lines split by `|`, `*word` gets the partner colour block, `word@ref` sets that word's own cue.
   A word without `@` arrives when it is spoken after the word before it; if it is never spoken there it arrives
-  with the word before. **Gotcha (023):** a ref inside a kin line counts from the PREVIOUS word of the line, not
+  with the word before. **Gotcha:** a ref inside a kin line counts from the PREVIOUS word of the line, not
   from the shot start: in "Back@back to@to the@the brick@brick" the second "the" of the part is already `'the'`,
   so `'the@the#2'` skipped past it and "brick" never showed. Write the plain word and check with qc-events.py.
 - `kit.ts` holds the short builders: `pl` (plate), `cut` (x, y = bottom centre, h = height, the word it arrives
   on), `fg` (blurred foreground piece), `kin`, `tag`, `cap`, `yr`, `cnt`, `ph` (photo print), `dust`, `emb`,
-  `glow`, `rays`, `fog`, `wash`, `fire`, and `chapter()` (a 2.6 s card with music only after a part). Light
+  `glow`, `rays`, `fog`, `wash`, `fire`, and `chapter()` (a 2.6 s card with music only after a part; a dark plate under a dip, then a title). Light
   colours of the story are constants at its top. For something the builders cannot do, an item
   `{ k: 'node', node: (f, R) => <jsx/> }` draws any kit component with the frame and the ref resolver.
 - `node dump-shots.mjs` writes `src/shots.json` and `src/events.json` (every arrival, word and mark with its
   absolute time). mix.py places most effects from it, and `./py qc-events.py` checks it. Run both after every
   change to a shot or to timeline.json.
 - Split a long film by chapter: `shots1.tsx` (hook, ch1, ch2), `shots2.tsx`, ... joined in `Video.tsx`.
-  The worked example is `references/example-film`.
+  The worked example is `references/example-film` (shots.tsx).
 
 ## film.tsx: shots and transitions
 
@@ -203,9 +203,20 @@ node render.mjs 1 0 30 part            # a muted 1080p piece, 0 to 30 s
 Look at the frames just before and after every transition, and at the frames where the camera is farthest
 from rest (plate edges, type running off the picture, a word hidden behind a cut-out).
 
-For a whole film, sheets of one still every 2 s, about 100 s per sheet (023: `./sheet.sh 0 120 2 fullA 6`, then
+For a whole film, sheets of one still every 2 s, about 100 s per sheet (`./sheet.sh 0 120 2 fullA 6`, then
 fullB ...), and read every frame. The stills go into `out/sheets/_name/` named by their time, so to find the time
-of a frame in a sheet, list that folder in name order. What the 023 sheets caught that nothing else did: a plate
+of a frame in a sheet, list that folder in name order. What such sheets catch that nothing else did: a plate
 shown alone for 2 to 3 s before the first arrival, a word cued on the same word in the sentence before, a page
 capture cut off at its heading once the camera zoomed in, a caption under a busy page, British spelling on screen.
 A dark frame right before a chapter card is the intended `dip`, not a fault.
+
+## Camera and framing rules learned on the plate and cut-out look
+- Aperture `ap: 2` (a higher value blurs the plate too much); `focus: 0`; `amp: 5` hand-held wander.
+- Camera z starts between -240 and -330 and drifts up; x starts at +-120 to 190 and drifts the other way; y 20 to 28 down to -5.
+- A plate at `z: 850` to `900` and `s` (scale) left at its default is drawn bigger than the frame; check the frames where the camera
+  is farthest from rest for plate edges (`edge.py`, `strip.py`).
+- Cut-outs: standing people 900 to 1000 px tall with their feet at y 1230 to 1260 (below the frame bottom is fine), objects 430 to 760 px
+  at their own y. Foreground pieces 1200 to 1500 px, x under 0 or over 1920, blur 9 to 11.
+- Light the cut-out like the plate: `shadow`, `rim` in the plate's light colour, and one `glow` and one `wash` for the scene's light.
+- kin text: size 90 to 130, `align: 'left'` for stacked lines, each line's right end inside 1920 - 120 px; one line in `fixed` at the
+  bottom for the final line. Captions (`cap`) at x 130, y 110 (top left) when people stand low.

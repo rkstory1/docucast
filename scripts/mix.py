@@ -1,4 +1,4 @@
-"""mix.py: the sound cue sheet (template; the worked example is references/example-film/mix.py). Most effects come straight from the edit: remotion/dump-shots.mjs writes src/events.json (every transition, arrival, highlighted word, tag,
+"""mix.py: the sound cue sheet (template, runs as it is; the worked example is references/example-film/mix.py). Most effects come straight from the edit: remotion/dump-shots.mjs writes src/events.json (every transition, arrival, highlighted word, tag,
 caption, year, counter and photo with its time), and the rules below turn each one into its sound. The music and the
 big moments (title sting, the three fires, the chapter cards) are placed by hand.
 node remotion/dump-shots.mjs (after any edit change)  then  ./py mix.py  ->  out/mix.wav (and the three stems)"""
@@ -34,17 +34,38 @@ def near(t, kinds, w=0.35):
     return any(abs(f['t'] - t) < w and f['kind'] in kinds for f in FX)
 
 
-# ------------------------------------------------------------------ music (your own music files in music/, or the generated bed from sfx.py; list the credit of every track in upload.md)
-# One track per 15 to 25 s arc or per chapter, cut on shot starts. music(name, from_s, at, until, level, fin, fout, duck, keys)
-# keys = [(t, dB), ...] lifts the bed where the voice rests (title sting, chapter cards). 023's full sheet is in
-# references/example-film/mix.py. Write this video's lines here:
+# ------------------------------------------------------------------ music
+# Your own track: put an mp3 or wav in music/ (any name not starting with "bed-") and it plays under the whole film, ducked
+# under the voice. List its source and licence in upload.md. With none, the generated beds music/bed-*.wav are used (made by
+# ./py music.py music 120 when the folder was created): calm, then tense, then drama. They are beds, not a score.
+# music(name, src, t0, t1, level, fin, fout, duck, keys): the file's second `src` plays at video second t0 until t1;
+# keys = [(t, dB), ...] lifts the bed where the voice rests (title sting, chapter cards). Cut tracks on shot starts.
+import glob, os
 BED = -30.5
 TITLE = S.get('title')
 CH = {s['id']: s['start'] for s in E if re.fullmatch(r'ch\d', s['id'])}
 card = lambda t: [(t - 0.3, 0), (t + 0.1, 8), (t + 2.1, 8), (t + 2.6, 0)]       # the music plays alone under a chapter card
-# music('track1', 0.0, 0.0, TITLE + 0.12, BED, fin=0.3, fout=0.14, duck=3)
-# music('track1', 80.0, TITLE - 0.02, TITLE + 7.2, BED, fin=0.02, fout=1.4, duck=0, keys=[(TITLE, 11), (TITLE + 4.6, 11), (TITLE + 6.4, 3)])   # the sting
-# music('track2', 0.0, TITLE + 5.3, CH['ch2'] + 0.4, BED, fin=1.6, fout=0.5, duck=3)
+BEDLEN = 120                                                                       # seconds in each generated bed
+
+
+def bedmusic(name, t0, t1, level=BED, fin=1.2, fout=1.2, src=2.0, **k):
+    """a generated bed from t0 to t1, chained in pieces when the bed file is shorter than the stretch"""
+    first = True
+    while t0 < t1 - 0.05:
+        piece = min(t1 - t0, BEDLEN - src - 2); last = t0 + piece >= t1 - 0.05
+        music(name, src, t0, t0 + piece + (0 if last else 0.8), level, fin=fin if first else 0.8, fout=fout if last else 0.8, duck=3, **k)
+        t0 += piece; first = False
+
+
+mine = [os.path.basename(f).rsplit('.', 1)[0] for f in sorted(glob.glob('music/*.mp3') + glob.glob('music/*.wav')) if not os.path.basename(f).startswith('bed-')]
+if mine:
+    music(mine[0], 0.0, 0.0, END, BED - 0.5, fin=0.4, fout=1.6, duck=3)                      # your track under the whole film
+elif END < 90:
+    bedmusic('bed-calm', 0.0, END, BED, fin=0.4, fout=1.6)                                    # a short film: one calm bed
+else:
+    bedmusic('bed-calm', 0.0, END * 0.40 + 1.5, BED, fin=0.4, fout=1.5)                       # calm, then tense, then drama
+    bedmusic('bed-tense', END * 0.40, END * 0.78 + 1.5, BED - 0.5, fin=1.5, fout=1.5)
+    bedmusic('bed-drama', END * 0.78, END, BED + 0.5, fin=1.5, fout=3.0)
 
 # ------------------------------------------------------------------ the big moments, by hand (the story's own sounds)
 if TITLE is not None:
@@ -89,9 +110,12 @@ for i, s in enumerate(E):
 def place(s):
     names = ' '.join(e.get('src', '') or '' for e in s['events'] if e['k'] == 'plate') + ' ' + ' '.join(e['k'] for e in s['events'])
     if any(w in names for w in ('fire', 'burn', 'embers', 'flame')): return 'fire'
+    if any(w in names for w in ('crowd', 'market', 'square', 'rally', 'parade', 'stadium')): return 'crowd'
+    if any(w in names for w in ('street', 'city', 'road', 'traffic', 'sidewalk')): return 'street'
+    if any(w in names for w in ('factory', 'machine', 'engine', 'ship', 'train', 'mill')): return 'engine'
     if 'rain' in names: return 'wind'
-    if any(w in names for w in ('workshop', 'bench', 'office', 'kitchen', 'basement', 'kiln', 'factory', 'machine', 'table')): return 'clock'
-    if any(w in names for w in ('village', 'farm', 'billund', 'park', 'field', 'street', 'sidewalk', 'road')): return 'birds'
+    if any(w in names for w in ('workshop', 'bench', 'office', 'kitchen', 'basement', 'kiln', 'room', 'table', 'shop', 'study')): return 'clock'
+    if any(w in names for w in ('village', 'farm', 'park', 'field', 'garden', 'meadow')): return 'birds'
     return 'wind'
 
 runs = []
@@ -100,7 +124,7 @@ for i, s in enumerate(E):
     p = place(s); t1 = E[i + 1]['start'] if i + 1 < len(E) else END
     if runs and runs[-1][0] == p and abs(runs[-1][2] - s['start']) < 0.5: runs[-1][2] = t1
     else: runs.append([p, s['start'], t1])
-LV = {'fire': -36, 'clock': -40, 'birds': -42, 'wind': -43}
+LV = {'fire': -36, 'clock': -40, 'birds': -42, 'wind': -43, 'crowd': -41, 'street': -41, 'engine': -41}
 for j, (p, a, b) in enumerate(runs):
     if p == 'fire': bed('firebed', a, b + 0.6, LV[p], fin=0.4, fout=1.2, src=(j * 7) % 30); bed('crackle', a, b + 0.6, -36, fin=0.4, fout=1.2, src=(j * 5) % 20)
     else: bed(p, a, b + 0.6, LV[p], fin=0.8, fout=1.2, src=(j * 11) % 40)
