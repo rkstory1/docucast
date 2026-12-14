@@ -127,4 +127,4 @@ for j, (p, a, b) in enumerate(runs):
     if p == 'fire': bed('firebed', a, b + 0.6, LV[p], fin=0.4, fout=1.2, src=(j * 7) % 30); bed('crackle', a, b + 0.6, -36, fin=0.4, fout=1.2, src=(j * 5) % 20)
     else: bed(p, a, b + 0.6, LV[p], fin=0.8, fout=1.2, src=(j * 11) % 40)
 
-render(fx_bus=-4.5, amb_bus=-3)     # start here for a short film (about 25 shots), then set it by the measured 11 to 15 dB over effects
+render(fx_bus=-2.5, amb_bus=-3)     # set by the measured report: voice over effects 11 to 15 dB
